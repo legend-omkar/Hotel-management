@@ -336,7 +336,7 @@ int main()
 
                         case 6: {
                             string delRoll;
-                            cout << "\nEnter Roll Number of student checking out: ";
+                            cout << "\nEnter Roll Number of student vacating out: ";
                             cin >> delRoll;
 
                             int flag = -1;
@@ -363,9 +363,9 @@ int main()
                                         complaint[i] = complaint[i + 1];
                                     }
                                     totalStudents--;
-                                    cout << "Student checked out and room slot freed!" << endl;
+                                    cout << "Student vacated, room slot freed!" << endl;
                                 } else {
-                                    cout << "Checkout cancelled." << endl;
+                                    cout << "Process cancelled." << endl;
                                 }
                             }
                             break;
