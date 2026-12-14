@@ -13,18 +13,17 @@ int main()
 
     int totalStudents = 0;
 
-    // Daily Mess Menu & Timings
-    string breakfast = "Poha, Bread Butter, Tea/Milk (7:30 AM - 9:00 AM)";
-    string lunch     = "Chapati, Dal Tadka, Rice, Mix Veg (12:30 PM - 2:00 PM)";
-    string snacks    = "Samosa / Biscuits & Tea (5:00 PM - 6:00 PM)";
-    string dinner    = "Paneer Masala, Roti, Jeera Rice (8:00 PM - 9:30 PM)";
+    string breakfast = "(7:30 AM - 9:00 AM) Poha, Upma, Tea/Coffee";
+    string lunch     = "(12:30 PM - 2:00 PM) Chapati, Rice, Dal, Matar Paneer, Salad";
+    string snacks    = "(5:00 PM - 6:00 PM) Tea/Coffee, Biscuits, Banana";
+    string dinner    = "(8:00 PM - 9:30 PM) Chapati, Jeera Rice, Mix veg";
 
     // Pre-loaded sample students
-    rollNo[0] = "FY25ETE223"; name[0] = "Sai";     phone[0] = "9876543210"; pin[0] = "112233"; roomNo[0] = "A-101"; complaint[0] = "None";
-    rollNo[1] = "FY25ETE230"; name[1] = "Sanatan"; phone[1] = "9876543211"; pin[1] = "223344"; roomNo[1] = "A-101"; complaint[1] = "None";
-    rollNo[2] = "FY25ETE235"; name[2] = "Mohit";   phone[2] = "9876543212"; pin[2] = "334455"; roomNo[2] = "A-102"; complaint[2] = "Fan not working properly";
-    rollNo[3] = "FY25ETE239"; name[3] = "Arnav";   phone[3] = "9876543213"; pin[3] = "445566"; roomNo[3] = "A-103"; complaint[3] = "None";
-    rollNo[4] = "FY25ETE240"; name[4] = "Om";      phone[4] = "9876543214"; pin[4] = "556677"; roomNo[4] = "A-104"; complaint[4] = "None";
+    rollNo[0] = "DYP011"; name[0] = "Ruturaj"; phone[0] = "2651039664"; pin[0] = "112233"; roomNo[0] = "A-101"; complaint[0] = "None";
+    rollNo[1] = "DYP012"; name[1] = "Gukesh"; phone[1] = "6710264351"; pin[1] = "223344"; roomNo[1] = "A-101"; complaint[1] = "None";
+    rollNo[2] = "DYP013"; name[2] = "Sparsh"; phone[2] = "3122038645"; pin[2] = "334455"; roomNo[2] = "A-102"; complaint[2] = "Fan not working properly";
+    rollNo[3] = "DYP014"; name[3] = "Ayush"; phone[3] = "4846654684"; pin[3] = "445566"; roomNo[3] = "A-103"; complaint[3] = "None";
+    rollNo[4] = "DYP015"; name[4] = "Omkar"; phone[4] = "3354685645"; pin[4] = "556677"; roomNo[4] = "A-104"; complaint[4] = "None";
 
     totalStudents = 5;
     int choice;
@@ -69,7 +68,7 @@ int main()
                     cout << "Room Complaint: " << complaint[flag] << endl;
                     cout << "===============================" << endl;
                     cout << "1. View Mess Menu & Timings" << endl;
-                    cout << "2. Lodge Room Maintenance Complaint" << endl;
+                    cout << "2. Submit Room Complaint" << endl;
                     cout << "3. Edit Mobile Number" << endl;
                     cout << "4. Logout" << endl;
                     cout << "Enter choice: ";
@@ -87,14 +86,13 @@ int main()
                         }
 
                         case 2: {
-                            cout << "\nEnter your room complaint (e.g., Light fused, Tap leaking): ";
+                            cout << "\nEnter your room complaint : ";
                             getline(cin >> ws, complaint[flag]);
                             cout << "Complaint registered! The Warden will review it soon." << endl;
                             break;
                         }
 
                         case 3: {
-                            cout << "\n(Note: Roll Number and Room Number cannot be changed by student)" << endl;
                             cout << "Enter New Mobile Number: ";
                             cin >> phone[flag];
                             cout << "Mobile number updated successfully!" << endl;
@@ -121,7 +119,7 @@ int main()
             cout << "Password: ";
             cin >> adminPass;
 
-            if (adminUser != "warden" || adminPass != "warden123") {
+            if (adminUser != "hostel_warden" || adminPass != "1amwarden") {
                 cout << "Wrong username or password!" << endl;
             } else {
                 cout << "Warden login successful!" << endl;
@@ -134,7 +132,7 @@ int main()
                     cout << "3. Edit Student Details / Transfer Room" << endl;
                     cout << "4. View & Resolve Room Complaints" << endl;
                     cout << "5. Update Mess Menu & Timings" << endl;
-                    cout << "6. Checkout Student (Remove Record)" << endl;
+                    cout << "6. Vacate Student (Remove Record)" << endl;
                     cout << "7. Logout" << endl;
                     cout << "Enter choice: ";
                     cin >> wardenChoice;
@@ -158,7 +156,7 @@ int main()
 
                         case 2: {
                             if (totalStudents >= 100) {
-                                cout << "Hostel is full! Cannot allot more than 100 students." << endl;
+                                cout << "Hostel is full! Cannot allot more students." << endl;
                             } else {
                                 string newRoll, newRoom, newPin;
                                 cout << "\nEnter Student Roll Number : ";
@@ -177,22 +175,11 @@ int main()
                                     cout << "Enter Room Number to Allot: ";
                                     cin >> newRoom;
 
-                                    // Check room sharing limit (Max 2 students per room)
-                                    int roomOccupants = 0;
-                                    for (int i = 0; i < totalStudents; i++) {
-                                        if (roomNo[i] == newRoom) {
-                                            roomOccupants++;
-                                        }
-                                    }
-
-                                    if (roomOccupants >= 2) {
-                                        cout << "Room " << newRoom << " is already full (Max 2 students per room)!" << endl;
-                                    } else {
-                                        cout << "Enter Student Name        : ";
+                                        cout << "Enter Student Name   : ";
                                         cin >> name[totalStudents];
-                                        cout << "Enter Mobile Number       : ";
+                                        cout << "Enter Mobile Number  : ";
                                         cin >> phone[totalStudents];
-                                        cout << "Set 6-Digit PIN           : ";
+                                        cout << "Set 6-Digit PIN      : ";
                                         cin >> newPin;
 
                                         if (newPin.length() != 6) {
@@ -206,7 +193,7 @@ int main()
                                             totalStudents++;
                                             cout << "Room " << newRoom << " allotted successfully!" << endl;
                                         }
-                                    }
+                                    
                                 }
                             }
                             break;
@@ -214,7 +201,7 @@ int main()
 
                         case 3: {
                             string searchRoll;
-                            cout << "\nEnter Roll Number to edit: ";
+                            cout << "\nEnter Roll Number : ";
                             cin >> searchRoll;
 
                             int flag = -1;
@@ -229,11 +216,10 @@ int main()
                             } else {
                                 int editChoice;
                                 cout << "\nEditing Student: " << name[flag] << " (" << rollNo[flag] << ")" << endl;
-                                cout << "(Note: Roll Number cannot be changed)" << endl;
                                 cout << "1. Edit Name" << endl;
                                 cout << "2. Edit Mobile Number" << endl;
                                 cout << "3. Transfer Room Number" << endl;
-                                cout << "4. Reset 6-Digit PIN" << endl;
+                                cout << "4. Change 6-Digit PIN" << endl;
                                 cout << "Enter choice: ";
                                 cin >> editChoice;
 
@@ -364,7 +350,7 @@ int main()
                                 cout << "Student not found!" << endl;
                             } else {
                                 char confirm;
-                                cout << "Checkout " << name[flag] << " from Room " << roomNo[flag] << "? (Y/N): ";
+                                cout << "Vacate " << name[flag] << " from Room " << roomNo[flag] << "? (Y/N): ";
                                 cin >> confirm;
 
                                 if (confirm == 'Y' || confirm == 'y') {
